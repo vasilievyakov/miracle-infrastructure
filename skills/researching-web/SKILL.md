@@ -82,7 +82,7 @@ Skip: SEO spam, paywalls, content older than 2 years (for tech).
 
 ## Step 4: Extract (Parallel)
 
-Call ALL extractions in a single message for parallel processing.
+Call all extractions in a single message for parallel processing.
 
 If extraction fails: note the failure and continue with others.
 

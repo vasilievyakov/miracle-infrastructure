@@ -54,7 +54,7 @@ curl -sL https://raw.githubusercontent.com/vasilievyakov/miracle-infrastructure/
 ## Example
 
 ```
-You: /checkup
+You: /skill-checkup
 
 17 skills. Library is healthy.
 
@@ -64,7 +64,7 @@ Checked in 4 seconds. No issues found.
 And when things go wrong:
 
 ```
-You: /checkup --full
+You: /skill-checkup --full
 
 17 skills. 4 issues found.
 46 healthy. 2 need attention. 1 broken.

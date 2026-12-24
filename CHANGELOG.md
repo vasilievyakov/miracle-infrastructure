@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.0 (2026-12-24)
+
+Maintenance release. 18 skills across 7 packs.
+
+### Changed
+- Skills that fan out to subagents (`directors`, `dream-team`, `orchestrate`, `miracle-security`, `action-items`) no longer name the old `Task` tool. They describe the action, and say what to do when subagents are not available.
+- Capitalised emphasis (`CRITICAL`, `SIMULTANEOUSLY`, `Do NOT`) replaced with plain wording and the reason behind the rule. Current models over-react to shouted instructions.
+- `miracle-security`: agent system prompts moved to `references/agent-prompts.md`. `SKILL.md` went from 613 to 279 lines.
+- `skill-checkup`: frontmatter `name` now matches the folder, so the command is `/skill-checkup` (was `/checkup`).
+
+### Added
+- `.claude-plugin/marketplace.json`: each pack installs as a Claude Code plugin.
+- `dream-team` is now installed by `install.sh` with the thinking pack. It was in the repo but the installer skipped it.
+
+### Fixed
+- Skill counts in `install.sh` and `ARCHITECTURE.md`.
+
 ## 1.0.0 (2026-02-21)
 
 Initial release. 17 skills across 7 packs, battle-tested across 1169+ sessions.

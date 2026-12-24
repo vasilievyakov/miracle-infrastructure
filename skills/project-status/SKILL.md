@@ -108,8 +108,8 @@ What was done: {from dossier}
 ## Rules
 
 ### Speed over completeness
-- Do NOT clone the repository. If no local copy exists, use GitHub API via `gh`
-- Do NOT read project files unless the question requires it
+- Do not clone the repository. If no local copy exists, use GitHub API via `gh`
+- Do not read project files unless the question requires it
 - Dossier + git log + issues = enough for 90% of queries
 
 ### Specific questions

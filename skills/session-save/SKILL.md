@@ -195,7 +195,7 @@ Next session will load the dossier and continue from here.
 
 ## Important
 
-- **Do NOT record** sensitive data (passwords, tokens, API keys)
-- **Do NOT duplicate** code. Reference files and line numbers
+- **Do not record** sensitive data (passwords, tokens, API keys)
+- **Do not duplicate** code. Reference files and line numbers
 - **Be concise.** The dossier should fit in 200 lines
 - **Update, do not overwrite.** Decision history is critical

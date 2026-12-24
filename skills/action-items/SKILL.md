@@ -42,7 +42,7 @@ If file > 25000 tokens:
 ### Handling multiple files
 
 If the user provides multiple files:
-1. Process each in parallel via Task tool (subagent_type: "general-purpose")
+1. Process each file in its own subagent, all started in one message so they run in parallel. Without subagents, process the files one by one
 2. Give each agent this same prompt for extraction
 3. Merge and deduplicate results
 

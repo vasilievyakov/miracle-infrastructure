@@ -65,12 +65,14 @@ Launch this team? Or swap / add someone?
 
 ## Step 2: Independent perspectives (parallel)
 
-For each expert, create a separate Task tool call, **all in one message**.
+Start one subagent per expert, all in a single message. One message makes them run in parallel, and separate subagents keep the perspectives independent.
+
+Subagents are the Agent tool in Claude Code (called Task in older versions); other agents have their own equivalent. If subagents are not available, play the roles one after another in this conversation and write each answer before reading the previous ones again, so the voices stay independent.
 
 ```
-Task tool:
+Subagent call:
 - description: "Dream Team: {name} perspective"
-- subagent_type: "general-purpose"
+- type: general-purpose
 - prompt: "{expert system_prompt}\n\n---\n\nTASK:\n{task description + context}\n\n---\n\n{instructions}"
 ```
 
@@ -114,12 +116,12 @@ Limit: 200 words max. Be specific. Reference actual task context, not generic be
 
 After receiving all perspectives, identify 2-3 key contradictions between experts.
 
-For each expert, create a new Task tool call, **all in one message**.
+Start a new subagent per expert, again all in a single message.
 
 ```
-Task tool:
+Subagent call:
 - description: "Dream Team: {name} reaction"
-- subagent_type: "general-purpose"
+- type: general-purpose
 - prompt: "{expert system_prompt}\n\n---\n\nYour position:\n{their perspective from Step 2}\n\nOther positions:\n{perspectives from other experts}\n\nKey contradictions:\n{list of 2-3 contradictions}\n\n---\n\n{instructions}"
 ```
 
@@ -128,7 +130,7 @@ Task tool:
 ```
 You see the other experts' positions and the key contradictions.
 
-Pick ONE contradiction where your position is strongest and respond.
+Pick one contradiction where your position is strongest and respond.
 
 Format (strict):
 
@@ -157,7 +159,7 @@ After receiving all reactions, produce the final report. This is done by you (Cl
 [Where all or most agree — this is the plan's foundation]
 
 ### Unresolved disagreements
-[Contradictions NOT resolved in debate. For each:]
+[Contradictions not resolved in debate. For each:]
 - **Question:** {core of the disagreement}
 - **Position A ({name}):** {brief}
 - **Position B ({name}):** {brief}
@@ -178,8 +180,7 @@ After synthesis, offer:
 
 ## Rules
 
-- **Step 2: all agents SIMULTANEOUSLY** in one message via Task tool
-- **Step 3: all agents SIMULTANEOUSLY** in one message via Task tool
+- Steps 2 and 3: launch all experts in one message so they run in parallel
 - Experts speak **in first person** in their characteristic style
 - Each expert **does not know** the others in Step 2 (independence). In Step 3 **sees everyone** (debate)
 - Synthesis is **not averaging** — it is a decision map: "if X matters more, do A; if Y, do B"
@@ -192,7 +193,7 @@ After synthesis, offer:
 
 ## Important
 
-- **Do NOT fabricate** specific quotes or positions these people never took. Stay within their documented philosophy and public work
-- **Do NOT let experts converge** out of politeness. The model defaults to agreement; the prompt must counteract this
+- **Do not fabricate** specific quotes or positions these people never took. Stay within their documented philosophy and public work
+- **Do not let experts converge** out of politeness. The model defaults to agreement; the prompt must counteract this
 - **Be specific.** Generic wisdom is noise. Concrete advice grounded in the actual task is signal
 - **Keep limits strict.** 200 words per expert, 100 words per reaction. Discipline creates clarity

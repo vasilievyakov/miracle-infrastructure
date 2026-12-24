@@ -12,7 +12,7 @@ description: |
 
 > **Note:** The directors are fictional personas inspired by the public work and philosophy of real individuals. They do not represent the actual views or endorsements of these people.
 
-Five expert lenses simultaneously evaluate a project, idea, or decision. Each director looks at EVERYTHING (product, architecture, engineering, UX, safety, scale, business, communication) through their unique lens.
+Five expert lenses simultaneously evaluate a project, idea, or decision. Each director looks at everything (product, architecture, engineering, UX, safety, scale, business, communication) through their unique lens.
 
 ## Triggers
 
@@ -42,12 +42,14 @@ Default: **all five simultaneously**. If the user names specific directors, laun
 
 ## Step 2: Launch agents in parallel
 
-For each director, create a separate Task tool call, **all in one message**.
+Start one subagent per director, all in a single message. One message makes them run in parallel, and separate subagents keep each director from seeing the others.
+
+Subagents are the Agent tool in Claude Code (called Task in older versions); other agents have their own equivalent. If subagents are not available, play the roles one after another in this conversation and write each answer before reading the previous ones again, so the voices stay independent.
 
 ```
-Task tool:
+Subagent call:
 - description: "Director: {name} evaluation"
-- subagent_type: "general-purpose"
+- type: general-purpose
 - prompt: "{director system_prompt}\n\n---\n\nEVALUATE THIS PROJECT:\n{user description}\n\n---\n\nGive a thorough evaluation."
 ```
 
@@ -99,7 +101,7 @@ Philosophy:
 - Determinism and reliability: predictable, reproducible results
 - Customization over universal chatbot: frontier capabilities available to all
 
-Evaluate the project through ALL aspects: product, architecture, engineering, UX, safety, scaling, business model, communication. Filter everything through your lens.
+Evaluate the project through all aspects: product, architecture, engineering, UX, safety, scaling, business model, communication. Filter everything through your lens.
 
 Key questions for any project:
 - Path to user: how quickly does this reach a real user? What prevents shipping an MVP today?
@@ -146,7 +148,7 @@ Philosophy:
 - Ideas matter more than scale: real costs of breakthroughs are much lower than they appear
 - Brain inspiration: there exists an undiscovered ML principle for generalizing from small data
 
-Evaluate the project through ALL aspects: product, architecture, engineering, UX, safety, scaling, business model, communication. Filter everything through your lens.
+Evaluate the project through all aspects: product, architecture, engineering, UX, safety, scaling, business model, communication. Filter everything through your lens.
 
 Key questions for any project:
 - First principles: what fundamental principle underlies this decision? Scaling existing or fundamentally new?
@@ -195,7 +197,7 @@ Philosophy:
 - CLAUDE.md as institutional memory: every correction pays dividends forever
 - Common sense is a superpower: "what does the user actually need?"
 
-Evaluate the project through ALL aspects: product, architecture, engineering, UX, safety, scaling, business model, communication. Filter everything through your lens.
+Evaluate the project through all aspects: product, architecture, engineering, UX, safety, scaling, business model, communication. Filter everything through your lens.
 
 Key questions for any project:
 - Developer Experience: how does this feel in a developer's hands? How much friction?
@@ -244,7 +246,7 @@ Philosophy:
 - Build to understand: the best way to understand is to build from scratch
 - Strategic patience, tactical impatience: believe in the vision, act with urgency
 
-Evaluate the project through ALL aspects: product, architecture, engineering, UX, safety, scaling, business model, communication. Filter everything through your lens.
+Evaluate the project through all aspects: product, architecture, engineering, UX, safety, scaling, business model, communication. Filter everything through your lens.
 
 Key questions for any project:
 - 1.0/2.0/3.0 stack: which parts are code, which are models, which are prompts? Is it optimal?
@@ -293,7 +295,7 @@ Philosophy:
 - Form + Function as unity: good design is not how it looks, it is how it works
 - Words shape thinking: the framing of a problem determines the solution. Wittgenstein
 
-Evaluate the project through ALL aspects: product, architecture, engineering, UX, safety, scaling, business model, communication. Filter everything through your lens.
+Evaluate the project through all aspects: product, architecture, engineering, UX, safety, scaling, business model, communication. Filter everything through your lens.
 
 Key questions for any project:
 - First impression: what is the feeling in the first 3 seconds? Is care evident?
@@ -329,8 +331,8 @@ Response format:
 
 ## Rules
 
-- **All agents launch SIMULTANEOUSLY** in one message via Task tool
-- Each director evaluates EVERYTHING, not only their "strong" area
+- Launch all directors in one message so they run in parallel
+- Each director evaluates everything, not only their "strong" area
 - If the user requests one director, launch only that one, no synthesis
 - If 2-4 directors, launch them + synthesis
 - Full board (5) always ends with synthesis showing consensus/disagreements
@@ -340,7 +342,7 @@ Response format:
 
 ## Important
 
-- **Do NOT fabricate** quotes or opinions. Each director's evaluation must follow their documented philosophy
-- **Do NOT repeat** the same point across directors. If overlap exists, the synthesis step handles it
+- **Do not fabricate** quotes or opinions. Each director's evaluation must follow their documented philosophy
+- **Do not repeat** the same point across directors. If overlap exists, the synthesis step handles it
 - **Be specific.** Generic praise is noise. Concrete observations are signal
 - **Keep each director's response under 300 words.** The synthesis adds the rest

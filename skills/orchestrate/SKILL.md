@@ -16,7 +16,7 @@ Launches specialized agents in parallel for complex tasks.
 
 1. **Load library** from agents-library.json (located in the same directory as this skill)
 2. **Select agents** by task keywords (max 4)
-3. **Launch in parallel** via Task tool
+3. **Launch in parallel** as subagents
 4. **Synthesize** results into a final report
 
 ---
@@ -76,16 +76,16 @@ Pick 2-4 agents using the mapping above. Prefer agents with higher `priority`.
 
 ### Step 3: Launch in parallel
 
-For each agent, launch a Task tool **simultaneously**:
+Start one subagent per selected agent, all in a single message so they run in parallel.
+
+Subagents are the Agent tool in Claude Code (called Task in older versions); other agents have their own equivalent. If subagents are not available, play the roles one after another in this conversation and write each answer before reading the previous ones again, so the voices stay independent.
 
 ```
-Task tool:
+Subagent call:
 - description: "{agent.name} - {brief task description}"
-- subagent_type: "general-purpose"
+- type: general-purpose
 - prompt: "{agent.system_prompt}\n\n---\n\nTASK: {user_task}\n\n---\n\nComplete the task according to your specialization.\nFormat: {agent.output_format}"
 ```
-
-**CRITICAL:** All Task tool calls in ONE message for parallel execution.
 
 ### Step 4: Synthesis
 

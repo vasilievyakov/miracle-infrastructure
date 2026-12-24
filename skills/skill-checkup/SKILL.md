@@ -1,20 +1,20 @@
 ---
-name: checkup
-description: "Use when you need to validate the health of your Claude Code skills library. Checks for broken file references, missing dependencies, frontmatter issues, duplicate triggers, and dependency drift. Runs structural and semantic audits across all installed skills. Invoke via '/checkup', '/review-skills', or 'check my skills'."
+name: skill-checkup
+description: "Use when you need to validate the health of your Claude Code skills library. Checks for broken file references, missing dependencies, frontmatter issues, duplicate triggers, and dependency drift. Runs structural and semantic audits across all installed skills. Invoke via '/skill-checkup', '/review-skills', or 'check my skills'."
 argument-hint: "[--quick | --full | skill-name]"
 ---
 
-# /checkup: Skills Library Health Check
+# /skill-checkup: Skills Library Health Check
 
 Validates the structural health of your Claude Code skills. Reports problems, does not auto-fix.
 
 ## Triggers
 
-- `/checkup`: standard check (Level 0 + Level 1)
-- `/checkup --quick`: binary checks only (Level 0)
-- `/checkup --full`: all levels including semantic analysis (Level 2)
-- `/checkup <skill-name>`: check a single skill
-- `/review-skills`: alias for `/checkup`
+- `/skill-checkup`: standard check (Level 0 + Level 1)
+- `/skill-checkup --quick`: binary checks only (Level 0)
+- `/skill-checkup --full`: all levels including semantic analysis (Level 2)
+- `/skill-checkup <skill-name>`: check a single skill
+- `/review-skills`: alias for `/skill-checkup`
 
 ## When NOT to Use
 
@@ -27,7 +27,7 @@ Validates the structural health of your Claude Code skills. Reports problems, do
 Before running any checks, read `~/.claude/checkup-history.json`. If the file exists and the most recent entry's `date` is more than 14 days ago, print a reminder **before** the main output:
 
 ```
-Note: last checkup was {N} days ago ({date}). Consider running /checkup regularly.
+Note: last checkup was {N} days ago ({date}). Consider running /skill-checkup regularly.
 ```
 
 If the file does not exist or is empty, skip the reminder (first run).
@@ -144,7 +144,7 @@ Checked in {N} seconds.
 ```
 
 **Format rules:**
-- Healthy skills are NOT listed
+- Healthy skills are not listed
 - `[x]`: broken (FACT, action required)
 - `[!]`: needs attention (FACT, drift or potential issue)
 - `[~]`: suggestion (SUGGESTION, from Level 2)
