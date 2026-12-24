@@ -1,0 +1,4 @@
+interface:
+  display_name: "Action Items"
+  short_description: "Extract tasks and deadlines from transcripts and chats"
+  default_prompt: "Use $action-items to extract tasks, owners and deadlines from this transcript."

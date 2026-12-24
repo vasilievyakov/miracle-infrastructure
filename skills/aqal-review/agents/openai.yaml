@@ -1,0 +1,4 @@
+interface:
+  display_name: "AQAL Review"
+  short_description: "Weekly review across four quadrants"
+  default_prompt: "Use $aqal-review to run my weekly review across the four quadrants."

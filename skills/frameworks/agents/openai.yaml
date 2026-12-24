@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frameworks"
+  short_description: "Apply 50 frameworks matched to the project stage"
+  default_prompt: "Use $frameworks to run this project through the frameworks that fit its stage."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dream Team"
+  short_description: "Expert panel plans a task and debates tradeoffs"
+  default_prompt: "Use $dream-team to assemble experts and plan this feature with explicit tradeoffs."

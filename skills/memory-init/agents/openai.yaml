@@ -1,0 +1,4 @@
+interface:
+  display_name: "Memory Init"
+  short_description: "Set up the file memory system for the first time"
+  default_prompt: "Use $memory-init to set up the memory system on this machine."

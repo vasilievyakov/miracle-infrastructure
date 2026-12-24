@@ -1,0 +1,4 @@
+interface:
+  display_name: "Miracle Unstuck"
+  short_description: "Deep interview that finds what you actually need"
+  default_prompt: "Use $miracle-unstuck to interview me until it is clear what I actually need."
