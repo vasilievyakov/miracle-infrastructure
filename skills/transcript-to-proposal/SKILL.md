@@ -37,7 +37,7 @@ Attach files or paste text.
 
 ## Step 1: Analyze client pains
 
-Read the transcript and extract ALL client pains.
+Read the transcript and extract all client pains.
 
 ### Classify each pain
 

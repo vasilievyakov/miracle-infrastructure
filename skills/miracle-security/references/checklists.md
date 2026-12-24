@@ -1,6 +1,6 @@
 # Security Checklists — Reference Material
 
-Детальные чеклисты для агентов miracle-security. Загружаются по необходимости (Level 3).
+Detailed checklists for the miracle-security agents. Load when needed.
 
 ---
 

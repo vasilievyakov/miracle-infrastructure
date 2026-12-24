@@ -15,7 +15,7 @@ User: /orchestrate Analyze why our API response time doubled after the Redis mig
 
 Step 1: Parse task keywords ── "analyze", "API", "bug"
 Step 2: Select agents ──────── debugger, developer, cto
-Step 3: Launch in parallel ─── 3 Task tool calls, one message
+Step 3: Launch in parallel ─── 3 subagents, one message
 Step 4: Synthesize ─────────── Merge findings, resolve contradictions,
                                produce prioritized recommendations
 ```

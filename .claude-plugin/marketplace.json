@@ -1,0 +1,86 @@
+{
+  "name": "miracle-infrastructure",
+  "owner": {
+    "name": "Yakov Vasiliev"
+  },
+  "metadata": {
+    "description": "Skill packs for Claude Code: memory, thinking, research, business, content, productivity, meta",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "miracle-memory",
+      "description": "Session memory skills: save, search, health check, setup wizard, project status",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/session-save",
+        "./skills/search-memory",
+        "./skills/memory-health",
+        "./skills/memory-init",
+        "./skills/project-status"
+      ]
+    },
+    {
+      "name": "miracle-thinking",
+      "description": "Decision-making tools: virtual board of directors, 50 frameworks, parallel specialist agents, deep interview",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/directors",
+        "./skills/dream-team",
+        "./skills/frameworks",
+        "./skills/orchestrate",
+        "./skills/miracle-unstuck"
+      ]
+    },
+    {
+      "name": "miracle-research",
+      "description": "Web research with confidence scores, multi-source fact verification, lessons knowledge base",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/researching-web",
+        "./skills/triangulate",
+        "./skills/learned-lessons"
+      ]
+    },
+    {
+      "name": "miracle-business",
+      "description": "Client call transcript to commercial proposal, architecture and clickable prototype",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/transcript-to-proposal"
+      ]
+    },
+    {
+      "name": "miracle-content",
+      "description": "Tasks, commitments and deadlines extracted from transcripts, chats and documents",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/action-items"
+      ]
+    },
+    {
+      "name": "miracle-productivity",
+      "description": "Weekly integral review across four quadrants",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/aqal-review"
+      ]
+    },
+    {
+      "name": "miracle-meta",
+      "description": "Skills library health audit and security review",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/skill-checkup",
+        "./skills/miracle-security"
+      ]
+    }
+  ]
+}

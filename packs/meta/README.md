@@ -10,7 +10,7 @@ Audits for your infrastructure and code. Skills health and security posture in o
 
 Two kinds of audits that you would never do manually.
 
-**Skills health** (`/checkup`): as your library grows past a handful of files, things drift. References break, triggers collide, dependencies go stale. The checkup reads every file, validates relationships, and reports what needs attention.
+**Skills health** (`/skill-checkup`): as your library grows past a handful of files, things drift. References break, triggers collide, dependencies go stale. The checkup reads every file, validates relationships, and reports what needs attention.
 
 **Security review** (`/security review`, `/security assess`): you ask Claude to "check security" and get inconsistent results. This skill runs 5 parallel agents for code review or 4 for enterprise assessment, each scanning through a specialized lens. Threat model calibration ensures findings match your actual deployment context.
 
@@ -22,7 +22,7 @@ The philosophy: apply, reflect, audit. The meta pack is the "reflect" step.
 
 | Skill | Command | What it does |
 |-------|---------|--------------|
-| [**skill-checkup**](../../skills/skill-checkup/) | `/checkup` | Skills library health audit with 3 validation levels |
+| [**skill-checkup**](../../skills/skill-checkup/) | `/skill-checkup` | Skills library health audit with 3 validation levels |
 | [**miracle-security**](../../skills/miracle-security/) | `/security review`, `/security assess` | Code security review (5 agents) and enterprise assessment (4 agents) with threat model calibration |
 
 ## How It Works
@@ -56,7 +56,7 @@ The output uses three labels. No color coding, no severity scores. Three symbols
 ### What "Healthy" Looks Like
 
 ```
-$ /checkup
+$ /skill-checkup
 
 Checking 17 skills, 3 rules, 8 supporting files...
 
@@ -68,7 +68,7 @@ That's the goal. The best checkup output is no output. If you see results, somet
 ### What "Unhealthy" Looks Like
 
 ```
-$ /checkup --full
+$ /skill-checkup --full
 
 Checking 17 skills, 3 rules, 8 supporting files...
 
@@ -88,19 +88,19 @@ Trigger collision detection caught **5 conflicts in 4 months**. Two skills respo
 
 The Level 2 duplicate detection found **2 functionally identical skills with different names**. One was an early version that never got deleted. Cleanup was trivial once the overlap was visible. Without the semantic scan, these duplicates would have lived forever, silently consuming tokens and causing confusion about which version was "real."
 
-The most common issue caught across all runs: broken file references. You rename a config file, forget to update the three skills that reference it, and nothing breaks immediately. The skill that needed that config just silently produces worse output. `/checkup` finds it before you notice the degradation.
+The most common issue caught across all runs: broken file references. You rename a config file, forget to update the three skills that reference it, and nothing breaks immediately. The skill that needed that config just silently produces worse output. `/skill-checkup` finds it before you notice the degradation.
 
 ## Quick Start
 
 1. Install the pack
-2. Run `/checkup` after installation to validate your existing skills
+2. Run `/skill-checkup` after installation to validate your existing skills
 3. Fix any `[x]` results immediately
 4. Review `[!]` results and fix if appropriate
-5. Run `/checkup --full` once a month for the complete semantic analysis
+5. Run `/skill-checkup --full` once a month for the complete semantic analysis
 
 ## Real Usage
 
-The typical cadence: run `/checkup` after installing any new skill or pack. Run `/checkup --full` once a month. The skill also reminds you if more than 14 days have passed since the last run.
+The typical cadence: run `/skill-checkup` after installing any new skill or pack. Run `/skill-checkup --full` once a month. The skill also reminds you if more than 14 days have passed since the last run.
 
 The value proposition is maintenance you would never do manually. Nobody sits down on a Sunday morning and thinks "I should cross-reference all my skill triggers for collisions." Nobody opens dozens of skill files and compares their descriptions for semantic overlap. Nobody traces every file path reference to verify it still resolves. The checkup does all of this in seconds.
 

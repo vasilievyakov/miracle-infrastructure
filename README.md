@@ -38,10 +38,35 @@ Your AI agent is powerful. Also:
 
 ## Install
 
+**As Claude Code plugins** (skills only, one pack per plugin):
+
+```
+/plugin marketplace add vasilievyakov/miracle-infrastructure
+/plugin install miracle-memory --marketplace vasilievyakov/miracle-infrastructure
+/plugin install miracle-thinking --marketplace vasilievyakov/miracle-infrastructure
+/plugin install miracle-research --marketplace vasilievyakov/miracle-infrastructure
+/plugin install miracle-business --marketplace vasilievyakov/miracle-infrastructure
+/plugin install miracle-content --marketplace vasilievyakov/miracle-infrastructure
+/plugin install miracle-productivity --marketplace vasilievyakov/miracle-infrastructure
+/plugin install miracle-meta --marketplace vasilievyakov/miracle-infrastructure
+```
+
+**With the installer** (skills plus the memory rules and templates):
+
 ```bash
 git clone https://github.com/vasilievyakov/miracle-infrastructure.git
 cd miracle-infrastructure && bash install.sh
 ```
+
+The memory pack needs the installer: its three rules and starter templates live outside the skills and a plugin does not install them.
+
+**Other agents** (Codex, Cursor and others that read `SKILL.md`):
+
+```bash
+npx skills add vasilievyakov/miracle-infrastructure
+```
+
+The skills describe subagent work in tool-neutral terms and fall back to running roles one by one where subagents are missing. They were written for and tested in Claude Code.
 
 <p align="center">
   <img src="docs/gifs/install.svg" alt="Installation" width="640" />
@@ -57,7 +82,7 @@ cd miracle-infrastructure && bash install.sh
 ## Contents
 
 - [What 1,169 Sessions Taught Us](#what-1169-sessions-actually-taught-us)
-- [Packs](#packs) -- 7 packs, 17 skills
+- [Packs](#packs) -- 7 packs, 18 skills
   - [Memory](#memory) | [Thinking](#thinking) | [Research](#research) | [Business](#business) | [Content](#content) | [Productivity](#productivity) | [Meta](#meta)
 - [How It Compares](#how-it-compares)
 - [For AI Researchers](#for-ai-researchers)

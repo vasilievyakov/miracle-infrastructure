@@ -23,12 +23,12 @@ fi
 
 echo ""
 echo -e "${BOLD}Welcome to Miracle Infrastructure${NC}"
-echo "17 skills for Claude Code that solve actual problems."
+echo "18 skills for Claude Code that solve actual problems."
 echo ""
 echo "Available packs:"
 echo ""
 echo -e "  ${BLUE}[1]${NC} memory       - Session memory system (5 skills + 3 rules + templates)"
-echo -e "  ${BLUE}[2]${NC} thinking     - Decision-making tools (4 skills)"
+echo -e "  ${BLUE}[2]${NC} thinking     - Decision-making tools (5 skills)"
 echo -e "  ${BLUE}[3]${NC} research     - Research and verification (3 skills)"
 echo -e "  ${BLUE}[4]${NC} business     - Business workflows (1 skill)"
 echo -e "  ${BLUE}[5]${NC} content      - Content processing (1 skill)"
@@ -231,6 +231,7 @@ fi
 if [ "$INSTALL_THINKING" = true ]; then
     echo -e "${BLUE}Thinking pack:${NC}"
     install_skill "thinking" "directors"
+    install_skill "thinking" "dream-team"
     install_skill "thinking" "frameworks"
     install_skill "thinking" "orchestrate"
     install_skill "thinking" "miracle-unstuck"

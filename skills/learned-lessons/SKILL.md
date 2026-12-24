@@ -74,7 +74,7 @@ Each entry contains:
 
 ## Important
 
-- Do NOT record trivial things (typos, forgotten imports)
+- Do not record trivial things (typos, forgotten imports)
 - Record what was NON-OBVIOUS and required research
 - Record SPECIFIC solutions, not general advice
 - Tags help search. Use technologies and concepts
