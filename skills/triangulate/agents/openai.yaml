@@ -1,0 +1,4 @@
+interface:
+  display_name: "Triangulate"
+  short_description: "Verify a claim through independent sources"
+  default_prompt: "Use $triangulate to verify this claim through several independent sources."

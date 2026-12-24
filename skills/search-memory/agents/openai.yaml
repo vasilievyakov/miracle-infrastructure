@@ -1,0 +1,4 @@
+interface:
+  display_name: "Search Memory"
+  short_description: "Query decisions, bugs and notes in project memory"
+  default_prompt: "Use $search-memory to find what we decided about authentication."

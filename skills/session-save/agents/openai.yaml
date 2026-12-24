@@ -1,0 +1,4 @@
+interface:
+  display_name: "Session Save"
+  short_description: "Save session context to project memory"
+  default_prompt: "Use $session-save to save what we did in this session to project memory."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orchestrate"
+  short_description: "Run 2-4 specialist agents in parallel on one task"
+  default_prompt: "Use $orchestrate to analyze this task with several specialist agents in parallel."

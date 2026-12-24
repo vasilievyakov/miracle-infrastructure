@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Checkup"
+  short_description: "Audit the health of your skills library"
+  default_prompt: "Use $skill-checkup to audit my installed skills for broken references and conflicts."

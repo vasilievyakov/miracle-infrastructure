@@ -1,0 +1,4 @@
+interface:
+  display_name: "Learned Lessons"
+  short_description: "Record and reuse lessons from solved problems"
+  default_prompt: "Use $learned-lessons to record the lesson from the problem we just solved."

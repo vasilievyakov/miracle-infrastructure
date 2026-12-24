@@ -1,0 +1,4 @@
+interface:
+  display_name: "Memory Health"
+  short_description: "Check the memory system for inconsistencies"
+  default_prompt: "Use $memory-health to check the memory system for inconsistencies."

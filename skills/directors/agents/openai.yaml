@@ -1,0 +1,4 @@
+interface:
+  display_name: "Directors"
+  short_description: "Five expert lenses evaluate a project in parallel"
+  default_prompt: "Use $directors to evaluate this project idea from five expert perspectives."

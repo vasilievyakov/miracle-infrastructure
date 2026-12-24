@@ -1,0 +1,4 @@
+interface:
+  display_name: "Miracle Security"
+  short_description: "Security review with parallel specialist agents"
+  default_prompt: "Use $miracle-security to run a security review of this project."

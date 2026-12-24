@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Status"
+  short_description: "Project status from memory and live git data"
+  default_prompt: "Use $project-status to show where this project stands and what is left."

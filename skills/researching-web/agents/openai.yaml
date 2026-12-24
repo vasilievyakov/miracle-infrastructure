@@ -1,0 +1,4 @@
+interface:
+  display_name: "Researching Web"
+  short_description: "Web research with sources and confidence scores"
+  default_prompt: "Use $researching-web to research this question and report sources with confidence."
